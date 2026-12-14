@@ -1,0 +1,10 @@
+{
+  "name": "mcp-submit",
+  "version": "1.0.0",
+  "description": "Submit an MCP server to 64 directories, registries, awesome lists and AI marketplaces, and track every listing.",
+  "author": { "name": "Cristian Guasch", "url": "https://github.com/cristiangguasch" },
+  "homepage": "https://github.com/cristiangguasch/mcp-submit",
+  "repository": "https://github.com/cristiangguasch/mcp-submit",
+  "license": "MIT",
+  "keywords": ["mcp", "model-context-protocol", "directory", "registry", "submission", "marketing"]
+}

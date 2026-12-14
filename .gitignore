@@ -1,0 +1,5 @@
+.claude/
+.mcp-submit/
+__pycache__/
+*.pyc
+.DS_Store

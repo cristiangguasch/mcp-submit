@@ -1,0 +1,11 @@
+{
+  "name": "mcp-submit",
+  "owner": { "name": "Cristian Guasch", "url": "https://github.com/cristiangguasch" },
+  "plugins": [
+    {
+      "name": "mcp-submit",
+      "source": "./",
+      "description": "Submit an MCP server to 64 directories, registries, awesome lists and AI marketplaces, and track every listing."
+    }
+  ]
+}
