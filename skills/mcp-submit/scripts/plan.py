@@ -73,6 +73,15 @@ def decide(d, kit, include_paid):
     return "do", ""
 
 
+def traffic_value(r):
+    t = r.get("monthly_traffic")
+    if not t:
+        return -1.0
+    if t.startswith("<"):
+        return 0.5
+    return float(t.rstrip("Kk"))
+
+
 def merge_ledger(path, rows):
     led = {"updated": None, "entries": {}}
     if path and os.path.exists(path):
@@ -135,7 +144,8 @@ def main():
     for d in dirs:
         action, reason = decide(d, kit, a.include_paid)
         rows.append({**{k: d[k] for k in ("id", "name", "phase", "method", "actor", "prerequisites",
-                                            "submission_url", "pricing", "approval_time", "notes")},
+                                            "submission_url", "pricing", "approval_time", "notes",
+                                            "monthly_traffic", "domain_rating")},
                      "action": action, "reason": reason})
 
     if a.ledger:
@@ -147,6 +157,9 @@ def main():
 
     for ph in sorted(PHASE_NAMES):
         sel = [r for r in rows if r["phase"] == ph and r["action"] != "skip"]
+        ids = {r["id"] for r in sel}
+        sel.sort(key=lambda r: (any(p in ids for p in r["prerequisites"]),
+                                -traffic_value(r), -(r["domain_rating"] or 0)))
         if not sel:
             continue
         print(f"\n## {PHASE_NAMES[ph]}")
@@ -154,7 +167,9 @@ def main():
             flag = " [RECHECK]" if r["action"] == "recheck" else ""
             pre = f" (after: {', '.join(r['prerequisites'])})" if r["prerequisites"] else ""
             why = f" - {r['reason']}" if r["reason"] else ""
-            print(f"- {r['name']}{flag}: {r['method']}, {r['actor']}, {r['approval_time'] or 'time n/a'}{pre}{why}\n  {r['submission_url'] or ''}")
+            dr = r["domain_rating"] if r["domain_rating"] is not None else "n/a"
+            metrics = f"traffic {r['monthly_traffic'] or 'n/a'}, DR {dr}"
+            print(f"- {r['name']}{flag}: {metrics}; {r['method']}, {r['actor']}, {r['approval_time'] or 'time n/a'}{pre}{why}\n  {r['submission_url'] or ''}")
     skipped = [r for r in rows if r["action"] == "skip"]
     print(f"\n## Skipped ({len(skipped)})")
     for r in skipped:

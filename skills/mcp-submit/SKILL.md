@@ -39,7 +39,7 @@ Report pass/fail for: hosted over https with Streamable HTTP (remote marketplace
 ```bash
 python3 <skill>/scripts/plan.py --kit .mcp-submit/kit.json --ledger .mcp-submit/ledger.json
 ```
-Add `--include-paid` only if the user wants paid listings. Show the user the phased plan and the skipped list with reasons. Items marked RECHECK need something first (a plugin package, OAuth, a working form): offer it.
+Each line shows `monthly_traffic` (estimated monthly visits) and `domain_rating` (host site authority; GitHub lists inherit GitHub's), and each phase is ordered by traffic after prerequisites. Use them to prioritise and to tell the user where a listing is worth the effort. Add `--include-paid` only if the user wants paid listings. Show the user the phased plan and the skipped list with reasons. Items marked RECHECK need something first (a plugin package, OAuth, a working form): offer it.
 
 Order:
 1. Official MCP Registry (several catalogues import it), then Glama (punkpeye lists need it).

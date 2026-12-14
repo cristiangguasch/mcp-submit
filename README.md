@@ -34,7 +34,7 @@ What happens:
 
 1. **Kit** - reads the repo (README, package files, tool definitions, licence) and asks only for what's missing: remote URL, auth, logo, privacy/terms URLs, support email.
 2. **Readiness** - checks hosting, OAuth, tool annotations, licence, public repo, and offers fixes (annotations, `server.json`, plugin manifests).
-3. **Plan** - filters the 64 catalogues by server type, repo, status and price, and orders them in five phases.
+3. **Plan** - filters the 64 catalogues by server type, repo, status and price, orders them in five phases, and ranks each phase by monthly traffic and domain rating.
 4. **Submit** - publishes to the Official MCP Registry, opens PRs and issues with `gh`, fills web forms in the browser, and writes portal packs for Claude, ChatGPT, Microsoft and others.
 5. **Report** - submitted, waiting on review, needs you.
 
@@ -47,7 +47,7 @@ State is kept in `.mcp-submit/` in your server repo (`kit.json`, `ledger.json`, 
 ```
 skills/mcp-submit/
   SKILL.md                         workflow and rules
-  references/directories.json      64 catalogues: URLs, method, eligibility, requirements
+  references/directories.json      64 catalogues: URLs, traffic, domain rating, method, eligibility, requirements
   references/links.md              every link, grouped
   references/playbooks.md          how to submit per method
   references/claude-directory.md   Claude Connectors / Plugin Directory notes
