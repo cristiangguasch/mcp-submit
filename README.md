@@ -1,4 +1,4 @@
-# mcp-submit
+# Submit your MCP server to 64 directories & repos (mcp-submit)
 
 A Claude Code skill that lists your MCP server everywhere MCP servers get listed: the Official MCP Registry, Glama, the awesome lists, community directories, developer-tool catalogues (Docker, Cline, Kilo, Gemini CLI, Raycast...), and the AI assistant marketplaces (Claude, ChatGPT, Grok, Microsoft Copilot...). 64 catalogues in total.
 
