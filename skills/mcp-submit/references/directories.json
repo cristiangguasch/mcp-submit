@@ -2,7 +2,7 @@
   "checked": "2026-12-14",
   "note": "Requirements change often. Re-check each site's live submission page or CONTRIBUTING file before submitting.",
   "metrics": "monthly_traffic: estimated monthly visits to the catalogue (Similarweb, late 2026; null = not measured). domain_rating: authority of the host domain (0-100), so GitHub-hosted lists show GitHub's rating, not the list's own.",
-  "count": 64,
+  "count": 65,
   "directories": [
     {
       "id": "glama",
@@ -65,6 +65,26 @@
       "submission_url": "https://agenticskills.io/submit?type=mcp",
       "requirements": "No account. Name, repo or MCP URL, category, description up to 200 chars, supported clients, author name and email. Security and format checks, weekly triage; not all accepted.",
       "notes": "No account. Description <=200 chars. Triaged weekly."
+    },
+    {
+      "id": "agent-index",
+      "name": "Agent Index",
+      "group": "community_directory",
+      "phase": 2,
+      "method": "web_form",
+      "server_types": "both",
+      "needs_public_repo": false,
+      "status": "open",
+      "actor": "agent",
+      "prerequisites": [],
+      "pricing": "paid",
+      "approval_time": null,
+      "monthly_traffic": null,
+      "domain_rating": null,
+      "website": "https://aiagentindex.com",
+      "submission_url": "https://aiagentindex.com/get-listed/",
+      "requirements": "One form, no login: name, work email, company, website, category (choose MCP server directory) and a short description.",
+      "notes": "Places are paid. Agents can also send the request with the request_listing tool at https://aiagentindex.com/api/shop."
     },
     {
       "id": "aibase-mcp",
